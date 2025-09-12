@@ -1,8 +1,16 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { useHead } from '#imports'; 
 
 //import component
 import gridContainer from "../components/gridContainer.vue";
+
+//updates the head tag description for SEO
+useHead({
+    meta: [
+        { name:'description', content:'List of authors favorite hiking and backpacking trips with weather information and links to their details.' }
+    ]
+});
 
 //objects with container item elements
 const hikeItems = ref([

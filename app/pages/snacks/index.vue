@@ -1,11 +1,19 @@
 <script setup>
 import { BAccordionItem } from "bootstrap-vue-next";
 import {ref} from "vue";
+import { useHead } from '#imports'; 
+
+//updates the head tag description for SEO
+useHead({
+    meta: [
+        { name:'description', content:'Hiking and backpacking snacks, no-cook meals, simple stovetop meals, and dehyrated meals to eat along the trail.' }
+    ]
+});
 
 //object with accordion info
 const accordionItems = ref([
     { id: "headingOne", target: "#collapseOne", aria: "collapseOne", title: "Snacks", content: "Lighter options to keep you going between meals." },
-    { id: "headingTwo", target: "#collapseTwo", aria: "collapseTwo", title: "No Cook Meals", content: "Meals that require no stove and are great options for lunch along the trail." },
+    { id: "headingTwo", target: "#collapseTwo", aria: "collapseTwo", title: "No-Cook Meals", content: "Meals that require no stove and are great options for lunch along the trail." },
     { id: "headingThree", target: "#collapseThree", aria: "collapseThree", title: "Simple Stovetop Meals", content: "Simple meals require minimal preparation, and you just need to boil water when you get to camp. They are a great option for single-night backpacking trips." },
     { id: "headingFour", target: "#collapseFour", aria: "collapseFour", title: "Dehydrated Meals", content: "Dehydrated meals take a good bit of preparation at home but make for lighter packs. They are the best option for multi-night treks." }
 ]);
@@ -57,7 +65,7 @@ const updateMarkHealthy= () => {
             </section>
 
             <section>
-                <h2>No Cook Meals</h2>
+                <h2>No-Cook Meals</h2>
                 <div class="list-group list-group-flush">
                     <a href="https://www.freshoffthegrid.com/cashew-chicken-salad-wrap/" class="list-group-item list-group-item-action">Cashew Chicken Salad Wraps</a>
                     <a href="https://www.freshoffthegrid.com/cold-soaked-pasta-salad/" class="list-group-item list-group-item-action" :style="[mark === 'Caloric' ? 'color: purple ; font-weight: 700' : 'color: black ; font-weight: 400']">Cold Soaked Pasta Salad</a>

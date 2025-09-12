@@ -1,8 +1,16 @@
 <script setup>
     import {ref} from "vue";
+    import { useHead } from '#imports'; 
     
     //import component
     import PicturesGallery from "../../components/picturesGallery.vue";
+
+    //updates the head tag description for SEO
+    useHead({
+        meta: [
+            { name:'description', content:'Pictures taken from my hiking and backpacking trips.' }
+        ]
+    });
 
     //object of image info
     const images = ref([

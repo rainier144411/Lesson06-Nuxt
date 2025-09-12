@@ -1,3 +1,14 @@
+<script setup>
+import { useHead } from '#imports'; 
+
+//updates the head tag description for SEO
+useHead({
+    meta: [
+        { name:'description', content:'Image and biography of author along with links to her favorite backpacking and hiking resources.' }
+    ]
+});
+</script>
+
 <template>
     <div class="main">
         <!--Boostrap grid with three sizing options-->
